@@ -9,4 +9,5 @@ p1 ← {+/{⍵+6×0=⍵}{6|6+{('roygbv'⍳⍵)-('roygbv'⍳'r',¯1↓⍵)}⍵} �
 6×+/{0⌈¯2+≢⍵}⌸'rroygbv',real_data
 seen ← ∪real_data
 ⍝ Worry about empty.
-'roygbv'({seen∩⍵}⍤1 1)↑'_oygbv' '__oygb' '___oyg' '____oy' '_____y'
+indices ← ↑(⌽ ∘ 'oygbvr') ¨ -⍳5
+indices[(,{⍵[1]≥⍵[2]}¨⍳5 6)/⊃,/↓⍳5 6] ← '_'
