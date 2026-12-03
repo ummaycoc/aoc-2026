@@ -30,18 +30,18 @@ p2 ← {(+/6|2-⍨/'roygbv'⍳'rvbgyo'∩'r',⍵)+(6×+/0⌈¯1+{≢⍵}⌸'r',�
 ⍝ VALUE - VALUE
 ⍝   SUBTRACTION. Subtracts right from left.
 ⍝
-⍝ FUNC / VALUE
+⍝ OP / VALUE
 ⍝   REDUCE. Apply OP along the last dimension of
 ⍝   VALUE to get a result that has dimensionality
 ⍝   one less than VALUE. In this case a vector of
 ⍝   numbers is multiplied together into a scalar.
 ⍝
 ⍝
-⍝ N FUNC / VALUE
-⍝   WINDOWED REDUCE. Instead of using FUNC to
-⍝   combine the last dimension down to a single
-⍝   value, do the same for a sliding window along
-⍝   the last dimension of size N.
+⍝ N OP / VALUE
+⍝   WINDOWED REDUCE. Instead of combining the last
+⍝   last dimension down to a single value with OP,
+⍝   do the same for a sliding window along the
+⍝   last dimension of size N.
 ⍝
 ⍝ VALUE ⍳ VALUE
 ⍝   INDEX. Gives the index of the values on right
