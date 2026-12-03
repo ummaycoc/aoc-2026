@@ -37,10 +37,10 @@ p2 ← {(+/6|2-⍨/'roygbv'⍳'rvbgyo'∩'r',⍵)+(6×+/0⌈¯1+{≢⍵}⌸'r',�
 ⍝   numbers is multiplied together into a scalar.
 ⍝
 ⍝ N OP / VALUE
-⍝   WINDOWED REDUCE. Instead of combining the last
-⍝   last dimension down to a single value with OP,
-⍝   do the same for a sliding window along the
-⍝   last dimension of size N.
+⍝   WINDOWED REDUCE. Instead of combining the
+⍝   last dimension down to a single value with
+⍝   OP, do the same for a sliding window along
+⍝   the last dimension of size N.
 ⍝
 ⍝ VALUE ⍳ VALUE
 ⍝   INDEX. Gives the index of the values on right
@@ -56,10 +56,10 @@ p2 ← {(+/6|2-⍨/'roygbv'⍳'rvbgyo'∩'r',⍵)+(6×+/0⌈¯1+{≢⍵}⌸'r',�
 ⍝   negative literals.
 ⍝
 ⍝ VALUE ↓ VALUE
-⍝   DROP. The left hand side gives how many values
-⍝   to drop from the right hand side. If the value
-⍝   is positive, drop from front, negative gives a
-⍝   drop from the back.
+⍝   DROP. The left VALUE gives how many values to
+⍝   drop from the right hand side. If value is
+⍝   positive, drop from front, if it is negative
+⍝   then drop from the back.
 ⍝
 ⍝ FUNC ⍨
 ⍝   SWAP. Swaps the arguments of FUNC. That is,
@@ -71,7 +71,7 @@ p2 ← {(+/6|2-⍨/'roygbv'⍳'rvbgyo'∩'r',⍵)+(6×+/0⌈¯1+{≢⍵}⌸'r',�
 ⍝   the left value.
 ⍝
 ⍝ VALUE ⌈ VALUE
-⍝   MAXIMUM. Returns the maximum of the two values.
+⍝   MAXIMUM. Returns the maximum of the VALUEs.
 ⍝
 ⍝ ≢ VALUE
 ⍝   TALLY. The length of VALUE.
@@ -107,46 +107,48 @@ p2 ← {(+/6|2-⍨/'roygbv'⍳'rvbgyo'∩'r',⍵)+(6×+/0⌈¯1+{≢⍵}⌸'r',�
 ⍝   from zero. This is sums to the answer.
 ⍝
 ⍝ {(+/6|2-⍨/'roygbv'⍳'rvbgyo'∩'r',⍵)+(6×+/0⌈¯1+{≢⍵}⌸'r',⍵)}
-⍝   (+/6|2-⍨/'roygbv'⍳'rvbgyo'∩⍵) counts the steps
-⍝   when we switch from one letter to the next. +/
-⍝   will sum up all the steps, 6| makes sure that
-⍝   all the steps are described by values mod 6,
-⍝   and 2-⍨/ is a windowed reduction where we
-⍝   examine two values and subtract the left frmo
-⍝   the right. This is all being done on the value
+⍝   (+/6|2-⍨/'roygbv'⍳'rvbgyo'∩⍵) counts the
+⍝   steps when we switch from one letter to the
+⍝   next. +/ will sum up all the steps, 6| makes
+⍝   sure that all the steps are described by
+⍝   values mod 6, and the windowed reduction 2-⍨/
+⍝   subtracts the left from the right. This is
+⍝   all being done on the value
 ⍝       'roygbv'⍳'rvbgyo'∩'r',⍵
-⍝   which are the indices in 'roygbv' of the values
-⍝   of 'rvbgyo' (and in that order) that appear in
-⍝   the parameter. 'r' is prepended because that is
-⍝   the starting point. The order in 'rvbgyo' is
-⍝   important because this is the order that would
-⍝   maximize the number of steps.
+⍝   which are the indices in 'roygbv' of the
+⍝   values of 'rvbgyo' (and in that order) that
+⍝   appear in the parameter. 'r' is prepended
+⍝   because that is the starting point. The order
+⍝   in 'rvbgyo' is important because this is the
+⍝   order that maximizes the number of steps.
 ⍝
 ⍝   Putting that all together for this part: we
-⍝   find the transitions that would actually be used,
-⍝   but order them to maximize steps, subtract their
-⍝   positions in the pattern 'roygbv', but make sure
-⍝   the distances all make sense (are mod 6) and we
-⍝   add them up.
+⍝   find the transitions that would actually be
+⍝   used, but order them to maximize steps,
+⍝   subtract their positions in the pattern
+⍝   'roygbv', but make sure the distances all
+⍝    make sense (are mod 6) and we add them up.
 ⍝
-⍝   (6×+/0⌈¯1+{≢⍵}⌸'r',⍵) counts how many steps we
-⍝   get from cycling on one color. Repeating a color
-⍝   always adds 6 steps, so we multiply the total
-⍝   number of times we cycle at any color by 6 to
-⍝   get the number of cycle steps. This is what the
-⍝   6×+/ part does. 0⌈¯1+ adds negative one to the
-⍝   counts, since the first instance means we moved
-⍝   to that color (and this is accounted for in the
-⍝   part described above) but we don't want to have
-⍝   negative values added up due to this accounting
-⍝   trick. {≢⍵}⌸'r',⍵ counts the number of times a
-⍝   value appears in 'r',⍵ ('r' since we start at
-⍝   that color).
+⍝   (6×+/0⌈¯1+{≢⍵}⌸'r',⍵) counts how many steps
+⍝   we get from cycling on one color. Repeating a
+⍝   color always adds 6 steps, so we multiply the
+⍝   total number of times we cycle at any color
+⍝   by 6 to get the number of cycle steps. This
+⍝   is what the 6×+/ part does. 0⌈¯1+ adds
+⍝   negative one to the counts, since the first
+⍝   instance means we moved to that color (and
+⍝   this is accounted for in the part described
+⍝   above) but we don't want to have negative
+⍝   values added up due to this accounting trick.
+⍝   {≢⍵}⌸'r',⍵ counts the number of times a value
+⍝   appears in 'r',⍵ ('r' since we start at that
+⍝   color).
 ⍝
-⍝   Putting that all together for this part: Count
-⍝   all the times a color is repeated (and consider
-⍝   the first spot 'r') and add those up and multiply
-⍝   by 6.
+⍝   Putting that all together for this part:
+⍝   Count all the times a color is repeated (and
+⍝   consider the first spot 'r') and add those up
+⍝   and multiply by 6.
 ⍝
-⍝   Bringing that all together: We add up the cycles
-⍝   and the transitions to get to the final answer.
+⍝   Bringing that all together: We add up the
+⍝   cycles and the transitions to get to the
+⍝   final answer.
