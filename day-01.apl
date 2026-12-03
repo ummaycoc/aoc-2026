@@ -75,3 +75,17 @@ p2 ← {×/3↑{⍵[⍋⍵[;2];1]}{⍺,≢⍵}⌸⍵}
 ⍝ {×/3↑{⍵[⍋⍵[;2];1]}{⍺,≢⍵}⌸⍵}
 ⍝   Same as above but sorts ascending in ⍋⍵[;2]
 ⍝   instead of as descending with ⍒⍵[;2].
+
+⍝ A nicer approach would be to define an operator
+⍝ that takes a function to sort.
+
+p ← {×/3↑⍺⍺{⍵[⍺⍺⍵[;2];1]}{⍺,≢⍵}⌸⍵}
+p1 ← ⍒p
+p2 ← ⍋p
+
+⍝ Inside an anonymous function, ⍺⍺ and ⍵⍵ allow a
+⍝ function to be passed on the left and the right
+⍝ respectively to allow higher order computation.
+⍝ { (⍺ ⍺⍺ ⍵) + (⍺ ⍵⍵ ⍵) } would apply values from
+⍝ both sides to a left and right function and then
+⍝ add the results together, for instance.
