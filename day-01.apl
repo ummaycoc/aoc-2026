@@ -87,5 +87,5 @@ p2 ← ⍋p
 ⍝ function to be passed on the left and the right
 ⍝ respectively to allow higher order computation.
 ⍝ { (⍺ ⍺⍺ ⍵) + (⍺ ⍵⍵ ⍵) } would apply values from
-⍝ both sides to a left and right function and then
-⍝ add the results together, for instance.
+⍝ both sides to a left and right function and add
+⍝ the results together, for instance.
