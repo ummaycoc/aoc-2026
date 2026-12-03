@@ -36,7 +36,6 @@ p2 ← {(+/6|2-⍨/'roygbv'⍳'rvbgyo'∩'r',⍵)+(6×+/0⌈¯1+{≢⍵}⌸'r',�
 ⍝   one less than VALUE. In this case a vector of
 ⍝   numbers is multiplied together into a scalar.
 ⍝
-⍝
 ⍝ N OP / VALUE
 ⍝   WINDOWED REDUCE. Instead of combining the last
 ⍝   last dimension down to a single value with OP,
