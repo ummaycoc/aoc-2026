@@ -3,3 +3,6 @@
 ⍝ the input to be an appropriate rectangle.
 
 p1 ← {+/(⍵∘{s←⍵⋄+/4=,({+/,'#'=⍵[1 s;1 s]}⌺s s)⍺})¨1+⍳¯1+≢⍵}
+
+⍝ Initial thoughts and play on p2
+{9 11○⍵}¨1↑{⍉0 1 1J1 0J1∘.×1 0J1+.×⍉↑,⍳¯1+⍴⍵}5 5⍴sample_data
