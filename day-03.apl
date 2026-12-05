@@ -17,7 +17,7 @@ p2 ← {
  }
 
 ⍝ DRAFT writeup, gotta get all these symbols in.
-  ↓⍉ ∘.× +.× ↑
+  ⍉ ∘.× +.×
   /⍨ '#'⍷  / -- replicate not reduce here
   ∧/⌿ < 9○ 11○ ≥
     : <------- GUARD!
@@ -71,6 +71,16 @@ p2 ← {
 ⍝   NEGATIVE or HIGH MINUS. Used as sign to write
 ⍝   negative literals.
 ⍝
+⍝ ↓ VALUE
+⍝   SPLIT. Split an array into its subarrays. e.g.
+⍝   split a matrix into rows. Inverse of MIX.
+⍝
+⍝ ↑ VALUE
+⍝   MIX. VALUE should be a vector of similarly
+⍝   shaped arrays. This creates a new array of
+⍝   higher dimension with subarrays drawn from
+⍝   VALUE. Inverse of SPLIT.
+⍝
 ⍝ VALUE ↓ VALUE
 ⍝   DROP. The left VALUE gives how many values to
 ⍝   drop from the right hand side. If value is
@@ -119,7 +129,6 @@ p2 ← {
 ⍝
 ⍝ ⍴ VALUE
 ⍝   SHAPE. Returns the dimensions of VALUE.
-⍝
 ⍝
 ⍝
 ⍝
