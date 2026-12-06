@@ -17,8 +17,8 @@ p2 ← {
  }
 
 ⍝ DRAFT writeup, gotta get all these symbols in.
-  ⍉ ∘.× +.×
-  /⍨ '#'⍷  / -- replicate not reduce here
+    
+   '#'⍷
   ∧/⌿ < 9○ 11○ ≥
     : <------- GUARD!
     ~ ∊
@@ -72,7 +72,7 @@ p2 ← {
 ⍝   negative literals.
 ⍝
 ⍝ ↓ VALUE
-⍝   SPLIT. Split an array into its subarrays. e.g.
+⍝   SPLIT. Splits VALUE into its subarrays. e.g.
 ⍝   split a matrix into rows. Inverse of MIX.
 ⍝
 ⍝ ↑ VALUE
@@ -130,13 +130,26 @@ p2 ← {
 ⍝ ⍴ VALUE
 ⍝   SHAPE. Returns the dimensions of VALUE.
 ⍝
+⍝ ⍉ VALUE
+⍝   TRANSPOSE. Transposes the array.
 ⍝
+⍝ LVALUE ∘.FUNC RVALUE
+⍝   OUTER PRODUCT. Creates a matrix of the result
+⍝   from applying FUNC to the combinations drawn
+⍝   from LVALUE and RVALUE.
 ⍝
+⍝ LVALUE LFUNC.RFUNC RVALUE
+⍝   PRODUCT or INNER PRODUCT. Uses RFUNC on the
+⍝   similarly indexed values of LVALUE and RVALUE
+⍝   and combines the result with reducing LFUNC.
 ⍝
-⍝
-⍝
-⍝
-⍝
+⍝ VALUE / VALUE
+⍝   REPLICATE. The left values describes how many
+⍝   times to replicate associated right values,
+⍝   with negatives being used to signal number of
+⍝   fill values (so -2 adds 2 zeros for numeric
+⍝   data). A common case is a 0 / 1 array to give
+⍝   a filtered result.
 ⍝
 ⍝
 ⍝
