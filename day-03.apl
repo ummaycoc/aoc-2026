@@ -266,11 +266,57 @@ p2 ← {
 ⍝   squares ← ↓⍉0 1 1J1 0J1∘.×1 0J1+.×⍉↑,1↓¯1+⍳dims
 ⍝   splits the transpose of the outer product of
 ⍝   the complex values 0 1 1J1 and 0J1 with the
-⍝   complex values formed by all but the first row
-⍝   of the indices fitting the input.
+⍝   complex values formed by all but the first
+⍝   row of the indices fitting the input.
+⍝
+⍝   Breaking this down, ↓ will get us the rows of
+⍝   the two dimensional array that follows, ⍉
+⍝   will transpose whatever is on its right, and
+⍝   then the seemingly magic numbers
+⍝       0 1 1J1 0J1
+⍝   will be used in an outer product. The outer
+⍝   product will use multiplication and the right
+⍝   side of the outer product is a vector of all
+⍝   the different directions a square can go from
+⍝   its top corner (or top left if for any that
+⍝   is not rotated). Note we would double count
+⍝   if we had both 0JX and XJ0 as directions. The
+⍝   values from that right hand side vector are
+⍝   calculated by using inner product to turn the
+⍝   indices from ⍳ into complex numbers. Those
+⍝   indices are generated and then manipulated
+⍝   into the appropriate form by:
+⍝       ⍉↑,1↓¯1+⍳dims
+⍝   Since the square can be at the far corners of
+⍝   the input and the input indices start at 1 1,
+⍝   we need to be able to add one less than the
+⍝   dimensions to that starting point. Note that
+⍝   this value, squares, does not contain actual
+⍝   coordinates to check but vectors to add to
+⍝   a coordinate to check for a square. But the
+⍝   need for such a large vector is why we have
+⍝       ¯1+⍳dims
+⍝   which gives 0 relative indices. 1↓ drops the
+⍝   first row to avoid the aforementioned double
+⍝   counting. The sequence
+⍝       ⍉↑,
+⍝   will give the transpose of the array formed
+⍝   by just the cells of the indices. Without
+⍝   transpose this gives a two column array with
+⍝   one row for each index. Transpose makes this
+⍝   a two row array which is then turned into
+⍝   complex numbers by the inner product, as was
+⍝   described above.
+⍝
+⍝   Some word on where the "magic" numbers
+⍝       0 1 1J1 0J1
+⍝   came from. These represent the directions we
+⍝   use to get the vectors. For the first corner
+⍝   of a square, we don't want any offset and so
+⍝   we are going to multiply by zero. The next
+⍝   corner is given by just following the vector
 ⍝
 ⍝
 ⍝
 
-⍝
 ⍝     ⍺ is the value applied on the left (if any)
