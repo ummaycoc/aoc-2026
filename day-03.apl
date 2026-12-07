@@ -315,47 +315,39 @@ p2 ← {
 ⍝   Some word on where the "magic" numbers
 ⍝       0 1 1J1 0J1
 ⍝   came from. These represent the directions we
-⍝   use to get the vectors.
+⍝   use to get the vectors and are added to every
+⍝   tree's index to check for squares within the
+⍝   grid. Given that, they represent offsets from
+⍝   each tree which we will be checked for other
+⍝   trees. The first offset is 0, so we check for
+⍝   the tree at the selected location. Then the
+⍝   offset direction is 1 times the direction we
+⍝   are investigating, represented as a complex
+⍝   number. Since the real and imaginary axes are
+⍝   orthogonal we go from 0, to 1, to 1 + i which
+⍝   is just 1J1. This gives three corners and we
+⍝   need to circle back (square back?) in the
+⍝   direction we first left 0, which was 1. That
+⍝   means we want to go from 0, to 1, to 1 + i,
+⍝   to (1 + i) - 1 = i, or 0J1.
 ⍝
-⍝   0: This is the first corner of the square,
-⍝   we don't want any offset and so we are going
-⍝   to multiply by zero.
-⍝
-⍝   1: The next corner is given by traveling
-⍝   along whatever given vector we are given, and
-⍝   so we just multiply it by 1.
-⍝
-⍝   1J1: Since the vector we are traveling along
-
-⍝   given and so we just multiply it by 1. The
-⍝   third value is
-⍝       1J1 = 1 + 0J1
-⍝   and multiplying a number Z by this is thus
-⍝   equivalent to
-⍝       Z + 0JZ
-⍝   and since we went from 0 to Z by moving Z,
-⍝   this just represents going from Z along the
-⍝   vector ZJZ, which is the vector orthoginal
-⍝   to Z (as the imaginary axis is orthogonal to
-⍝   the real axis). This gets us to the third
-⍝   corner. Traveling from our start, along Z,
-⍝   then orthogonal from how Z was moving, we
-⍝   need to circle back (or... square back) from
-⍝   our first move. Note that 0J1 = 1J1 - 1 and
-⍝   multiplying by Z yields
-⍝       0 + JZ
-⍝   which means we move back in the -Z direction
-⍝   which gives that Z + ZJZ - Z
-⍝
-⍝
-⍝
-
-
 ⍝   ## TREES ##
 ⍝
 ⍝   trees ← 1 0J1+.×⍉↑(,⍳dims)/⍨,'#'⍷⍵ is going
 ⍝   to find all the indices of trees in the grid.
-⍝   
+⍝   Just like above, 1 0J1+.× will turn indices
+⍝   into complex numbers. And just like above we
+⍝   are using transpose (⍉), mix (↑), and ravel
+⍝   (,) to get everything in the right shape for
+⍝   that inner product. We are parenthesizing the
+⍝   application of ravel because we want to use
+⍝   replicate to filter it (/⍨) to the locations
+⍝   where '#' appears: ,'#'⍷⍵. This then gives
+⍝   all the locations of trees as complex values.
+⍝
+⍝   in ← {∧/∧⌿↑(0<9○⍵)(0<11○⍵)(dims[1]≥9○⍵)(dims[2]≥11○⍵)}
+⍝
+⍝
 ⍝
 ⍝
 ⍝
