@@ -16,14 +16,6 @@ p2 ← {
    }¨trees
  }
 
-⍝ DRAFT writeup, gotta get all these symbols in.
-    
-   '#'⍷
-  ∧/⌿ < 9○ 11○ ≥
-    : <------- GUARD!
-    ~ ∊
-
-
 ⍝ Description:
 ⍝
 ⍝ IDENTIFIER ← VALUE
@@ -34,6 +26,12 @@ p2 ← {
 ⍝     ⍺ is the value applied on the left (if any)
 ⍝     ⍵ is the value on the right
 ⍝   thus 2 { ⍺ + ⍵ } 5 becomes 2 + 5 = 7
+⍝
+⍝  VALUE: VALUE
+⍝    GUARD. The left hand VALUE must be binary.
+⍝    If it is 1 then return the right hand VALUE,
+⍝    otherwise continue. Just like return in many
+⍝    other languages.
 ⍝
 ⍝ _J_
 ⍝   COMPLEX LITERAL. Syntax for complex numbers.
@@ -47,11 +45,31 @@ p2 ← {
 ⍝ VALUE = VALUE
 ⍝   EQUALITY. Checks if the VALUEs are equal.
 ⍝
+⍝ VALUE < VALUE
+⍝   LESS THAN. Checks if the left VALUE is less
+⍝   than the right VALUE.
+⍝
+⍝ VALUE ≥ VALUE
+⍝   GREATER THAN OR EQUAL TO. Checks if the left
+⍝   value is greater than or equal to the right
+⍝   VALUE.
+⍝
+⍝ VALUE ○ VALUE
+⍝   TRIG FUNCTIONS. 9 ○ is the real part of the
+⍝   right VALUE and 11 ○ is the imaginary.
+⍝
+⍝ ~ VALUE
+⍝   NOT. Negates binary VALUE.
+⍝
 ⍝ OP / VALUE
 ⍝   REDUCE. Apply OP along the last dimension of
 ⍝   VALUE to get a result that has dimensionality
 ⍝   one less than VALUE. In this case a vector of
 ⍝   numbers is multiplied together into a scalar.
+⍝
+⍝ OP ⌿ VALUE
+⍝   REDUCE FIRST. Just like reduce but works on
+⍝   the first dimension.
 ⍝
 ⍝ FUNC ∘ FUNC
 ⍝ FUNC ∘ VALUE
@@ -151,12 +169,20 @@ p2 ← {
 ⍝   data). A common case is a 0 / 1 array to give
 ⍝   a filtered result.
 ⍝
+⍝ VALUE ⍷ VALUE
+⍝   FIND. Locates the left value in the right.
+⍝   Returns binary with 1 at initial position of
+⍝   any found values.
 ⍝
+⍝ VALUE ∊ VALUE
+⍝   MEMBERSHIP. Returns binary result on whether
+⍝   the left hand VALUEs appear in the right hand
+⍝   VALUE.
 ⍝
-⍝
-⍝
-⍝
-⍝
+⍝ VALUE ∧ VALUE
+⍝   LCM / AND. Finds the lowest common multiple
+⍝   of its values which also happens to be an AND
+⍝   on binary values.
 ⍝
 ⍝
 ⍝ {+/{⍵+6×0=⍵}6|('roygbv'⍳⍵)-('roygbv'⍳'r',¯1↓⍵)
