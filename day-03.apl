@@ -2,7 +2,7 @@
 ⍝ Make sure to handle newlines and reshape
 ⍝ the input to be an appropriate rectangle.
 
-p1 ← {+/(⍵∘{s←⍵⋄+/4=,({+/,'#'=⍵[1 s;1 s]}⌺s s)⍺})¨1+⍳¯1+≢⍵}
+p1 ← {+/(⍵∘{s←⍵⋄+/4=,({+/,'#'=⍵[1 s;1 s]}⌺s s)⍺})¨1↓⍳≢⍵}
 
 p2 ← {
   grid ← ⍵ ⋄ dims ← ⍴⍵
@@ -91,7 +91,7 @@ p2 ← {
 ⍝
 ⍝ ↓ VALUE
 ⍝   SPLIT. Splits VALUE into its subarrays. e.g.
-⍝   split a matrix into rows. Inverse of MIX.
+⍝   split an array into rows. Inverse of MIX.
 ⍝
 ⍝ ↑ VALUE
 ⍝   MIX. VALUE should be a vector of similarly
@@ -152,7 +152,7 @@ p2 ← {
 ⍝   TRANSPOSE. Transposes the array.
 ⍝
 ⍝ LVALUE ∘.FUNC RVALUE
-⍝   OUTER PRODUCT. Creates a matrix of the result
+⍝   OUTER PRODUCT. Creates an array of the result
 ⍝   from applying FUNC to the combinations drawn
 ⍝   from LVALUE and RVALUE.
 ⍝
@@ -185,33 +185,64 @@ p2 ← {
 ⍝   on binary values.
 ⍝
 ⍝
-⍝ {+/{⍵+6×0=⍵}6|('roygbv'⍳⍵)-('roygbv'⍳'r',¯1↓⍵)
+⍝ {+/(⍵∘{s←⍵⋄+/4=,({+/,'#'=⍵[1 s;1 s]}⌺s s)⍺})¨1↓⍳≢⍵}
 ⍝   +/ just sums up whatever is on the right.
 ⍝
-⍝   {⍵+6×0=⍵} Replaces 0s with 6s in its right
-⍝   hand parameter. It finds the indices where 0
-⍝   appears, giving a boolean array (1s, 0s) and
-⍝   multiplies that array by 6 (so now it is 6s
-⍝   and 0s) and adds that back to the parameter.
+⍝   (⍵∘{s←⍵⋄+/4=,({+/,'#'=⍵[1 s;1 s]}⌺s s)⍺}) has
+⍝   and initial ⍵∘{ ... } which makes the outer ⍵
+⍝   be ⍺ inside the { ... }. Since ∘ is function
+⍝   currying in this case, ⍵∘{ ... } is also just
+⍝   a function and we can focus on:
+⍝       {s←⍵⋄+/4=,({+/,'#'=⍵[1 s;1 s]}⌺s s)⍺}
+⍝   This can be split as follows:
+⍝     1. s←⍵ stores the right hand argument of
+⍝        composed function in s.
+⍝     2. ⋄ is the diamond statement separator.
+⍝     3. +/4=, sums up the occurences of the
+⍝        number 4 in the flattening of whatever
+⍝        appears right after it.
+⍝     4. ({+/,'#'=⍵[1 s;1 s]}⌺s s) is an applica-
+⍝        tion of the stencil operator ⌺, which is
+⍝        further discussed below.
+⍝     5. ⍺ which is the argument to the function
+⍝        given by the stencil operator. Note that
+⍝        this was the renamed ⍵ from the outer
+⍝        { ... } function.
+⍝   Thus we can focus now purely on the derived
+⍝   function borne out of the stencil operator.
+⍝   The right hand side of the stencil operator
+⍝   is s s, and s is the right hand argument of
+⍝   the composed function ⍵∘{ ... }. This means
+⍝   we are generating an array with an s by s
+⍝   sliding window moving along the elements of
+⍝   ⍺. And the function we are executing is
+⍝       {+/,'#'=⍵[1 s;1 s]}
+⍝   +/ is just summing, and , is just ravel and
+⍝   so is a "flat" operation, and then we are
+⍝   just finding where some array is equal to
+⍝   '#'. But the array we are looking at is just
+⍝   the corners of the value passed in, which we
+⍝   said was just the ⍺ referenced above.
 ⍝
-⍝   6|('roygbv'⍳⍵)-('roygbv'⍳'r',¯1↓⍵) finds the
-⍝   index of the parameter in 'roygbv' and then
-⍝   subtracts the index of where it appears when
-⍝   the parameter is shifted one spot over with
-⍝   a leading 'r' and the last character dropped.
-⍝   That is, the indices of say 'bvbg' would be
-⍝   compared to the indices of 'rbvb' in 'roygbv'
-⍝   with the result taken mod 6.
+⍝   ¨1↓⍳≢⍵ is applying the function we just
+⍝   derived on the left to the values on the
+⍝   right. ⍳ is the index generator so 1↓⍳... is
+⍝   going to give a range of indices starting
+⍝   from 2 (dyalog defaults to indexing at 1 but
+⍝   this can be changed to 0). ≢⍵ is the number
+⍝   of items in the right hand argument, and if
+⍝   we assume this is a 2D array that is the
+⍝   number of rows.
 ⍝
-⍝   Bringing it together: We find the differences
-⍝   in the indices in the pattern 'roygbv' of
-⍝   adjacent values but mod 6. Any 0 (so for the
-⍝   same letter) are translated to the value 6
-⍝   from zero. This is sums to the answer.
+⍝   Bringing it all together, we are summing up
+⍝   all the places 4 appears as we count the
+⍝   number of #'s that appear in the corners of
+⍝   a sliding window ranging across our input
+⍝   as that sliding window grows from a 2 by 2
+⍝   square to that of the size of the entire
+⍝   input (and thus we assume it is square).
+⍝   The only way for the corner count of trees
+⍝   to be 4 is for all 4 corners to be trees.
 ⍝
-⍝ {(+/6|2-⍨/'roygbv'⍳'rvbgyo'∩'r',⍵)+(6×+/0⌈¯1+{≢⍵}⌸'r',⍵)}
-⍝   (+/6|2-⍨/'roygbv'⍳'rvbgyo'∩⍵) counts the
-⍝   steps when we switch from one letter to the
-⍝   next. +/ will sum up all the steps, 6| makes
-⍝   sure that all the steps are described by
-⍝   values mod 6, and the windowed reduction 2-⍨/
+⍝
+⍝
