@@ -28,10 +28,11 @@ p2 ← {
 ⍝   thus 2 { ⍺ + ⍵ } 5 becomes 2 + 5 = 7
 ⍝
 ⍝  VALUE: VALUE
-⍝    GUARD. The left hand VALUE must be binary.
-⍝    If it is 1 then return the right hand VALUE,
-⍝    otherwise continue. Just like return in many
-⍝    other languages.
+⍝    GUARD. The left hand VALUE must be a single
+⍝    binary value (a scalar). If it is 1 then
+⍝    return the right hand VALUE, otherwise
+⍝    continue. Just like return in many other
+⍝    languages.
 ⍝
 ⍝ _J_
 ⍝   COMPLEX LITERAL. Syntax for complex numbers.
@@ -245,4 +246,31 @@ p2 ← {
 ⍝   to be 4 is for all 4 corners to be trees.
 ⍝
 ⍝
+⍝ {
+⍝   grid ← ⍵ ⋄ dims ← ⍴⍵
+⍝   squares ← ↓⍉0 1 1J1 0J1∘.×1 0J1+.×⍉↑,1↓¯1+⍳dims
+⍝   trees ← 1 0J1+.×⍉↑(,⍳dims)/⍨,'#'⍷⍵
+⍝   in ← {∧/∧⌿↑(0<9○⍵)(0<11○⍵)(dims[1]≥9○⍵)(dims[2]≥11○⍵)}
+⍝   +/{
+⍝     v ← {⍵/⍨in↑⍵}⍵+squares
+⍝     0=≢v: 0
+⍝     +/{~'.'∊grid[(9 11∘○)¨⍵]}¨v
+⍝   }¨trees
+⍝ }
 ⍝
+⍝   grid ← ⍵ ⋄ dims ← ⍴⍵ are two assignments, the
+⍝   first of which just stores the right hand
+⍝   argument in a variable grid, the second one
+⍝   stores its shape in a variable named dims.
+⍝
+⍝   squares ← ↓⍉0 1 1J1 0J1∘.×1 0J1+.×⍉↑,1↓¯1+⍳dims
+⍝   splits the transpose of the outer product of
+⍝   the complex values 0 1 1J1 and 0J1 with the
+⍝   complex values formed by all but the first row
+⍝   of the indices fitting the input.
+⍝
+⍝
+⍝
+
+⍝
+⍝     ⍺ is the value applied on the left (if any)
