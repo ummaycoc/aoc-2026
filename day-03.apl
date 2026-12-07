@@ -258,10 +258,14 @@ p2 ← {
 ⍝   }¨trees
 ⍝ }
 ⍝
+⍝   ## GRID / DIMS ##
+⍝
 ⍝   grid ← ⍵ ⋄ dims ← ⍴⍵ are two assignments, the
 ⍝   first of which just stores the right hand
 ⍝   argument in a variable grid, the second one
 ⍝   stores its shape in a variable named dims.
+⍝
+⍝   ## SQUARES ##
 ⍝
 ⍝   squares ← ↓⍉0 1 1J1 0J1∘.×1 0J1+.×⍉↑,1↓¯1+⍳dims
 ⍝   splits the transpose of the outer product of
@@ -311,10 +315,47 @@ p2 ← {
 ⍝   Some word on where the "magic" numbers
 ⍝       0 1 1J1 0J1
 ⍝   came from. These represent the directions we
-⍝   use to get the vectors. For the first corner
-⍝   of a square, we don't want any offset and so
-⍝   we are going to multiply by zero. The next
-⍝   corner is given by just following the vector
+⍝   use to get the vectors.
+⍝
+⍝   0: This is the first corner of the square,
+⍝   we don't want any offset and so we are going
+⍝   to multiply by zero.
+⍝
+⍝   1: The next corner is given by traveling
+⍝   along whatever given vector we are given, and
+⍝   so we just multiply it by 1.
+⍝
+⍝   1J1: Since the vector we are traveling along
+
+⍝   given and so we just multiply it by 1. The
+⍝   third value is
+⍝       1J1 = 1 + 0J1
+⍝   and multiplying a number Z by this is thus
+⍝   equivalent to
+⍝       Z + 0JZ
+⍝   and since we went from 0 to Z by moving Z,
+⍝   this just represents going from Z along the
+⍝   vector ZJZ, which is the vector orthoginal
+⍝   to Z (as the imaginary axis is orthogonal to
+⍝   the real axis). This gets us to the third
+⍝   corner. Traveling from our start, along Z,
+⍝   then orthogonal from how Z was moving, we
+⍝   need to circle back (or... square back) from
+⍝   our first move. Note that 0J1 = 1J1 - 1 and
+⍝   multiplying by Z yields
+⍝       0 + JZ
+⍝   which means we move back in the -Z direction
+⍝   which gives that Z + ZJZ - Z
+⍝
+⍝
+⍝
+
+
+⍝   ## TREES ##
+⍝
+⍝   trees ← 1 0J1+.×⍉↑(,⍳dims)/⍨,'#'⍷⍵ is going
+⍝   to find all the indices of trees in the grid.
+⍝   
 ⍝
 ⍝
 ⍝
