@@ -13,8 +13,8 @@ p2 ← {
     v ← {⍵/⍨in↑⍵}⍵+squares
     0=≢v: 0
     +/{~'.'∊grid[(9 11∘○)¨⍵]}¨v
-   }¨trees
- }
+  }¨trees
+}
 
 ⍝ Description:
 ⍝
@@ -352,27 +352,53 @@ p2 ← {
 ⍝   bounds. The right hand side of mix (↑)
 ⍝   collects whether the values are non-negative
 ⍝   and within the dimensions of the input grid.
-⍝   Where in is called ⍵ is set to a 2D array of
+⍝   Where it is called ⍵ is set to a 2D array of
+⍝   all possible squares from a given top or top-
+⍝   left corner, thus each of the 4 items on the
+⍝   right of ↑ are themselves 2D arrays and ↑
+⍝   mixes them up into a 3D array. ∧⌿ reduces and
+⍝   across these 4 conditions so that we have a
+⍝   boolean 2D array where each row is for a some
+⍝   square at the initial point and each of the
+⍝   for values in a row describe whether that
+⍝   corner is within bounds. ∧/ reduces and
+⍝   each row giving a single boolean value about
+⍝   whether a square is completely in bounds.
 ⍝
+⍝   ## Final Computation ##
+⍝   +/{
+⍝     v ← {⍵/⍨in↑⍵}⍵+squares
+⍝     0=≢v: 0
+⍝     +/{~'.'∊grid[(9 11∘○)¨⍵]}¨v
+⍝   }¨trees
+⍝   This is going to add up a calculation that is
+⍝   mapped all the indices of the trees. For any
+⍝   given tree, the calculation finds the squares
+⍝   starting at that tree that are in the grid.
+⍝   That is, /⍨ is used as a filter (the binary
+⍝   input version of replicate) where the filter
+⍝   mask is on the right (see ⍨: Swap) and the
+⍝   data to be filtered is on the left. If this
+⍝   filters out all squares, then 0 is returned
+⍝   by the guard 0=≢v. Otherwise, +/ sums up an
+⍝   inner computation across v the collection of
+⍝   in-bound squares starting from the tree ⍵.
+⍝   This inner computation returns the negation
+⍝   (~) of whether a non-tree '.' appears at the
+⍝   corners of the square, with the corners given
+⍝   by (9 11∘○)¨⍵, which converts the corners
+⍝   from complex numbers to pairs of numbers,
+⍝   which are indexed into grid for that final
+⍝   check for the '.' character.
 ⍝
-⍝
-⍝
-⍝
-⍝
-⍝
-⍝
-⍝
-⍝
-⍝
-⍝
-⍝
-⍝
-⍝
-⍝
-⍝
-⍝
-⍝
-⍝
-⍝
-
-⍝     ⍺ is the value applied on the left (if any)
+⍝   Bringing it all together: we save two values,
+⍝   grid and dims, for later reference. We then
+⍝   use dims to calculate all squares for that
+⍝   grid (but not pinned to any specific tree)
+⍝   and the indices of each tree -- all of which
+⍝   are converted complex numbers. We build a
+⍝   function, in, that tells whether a square
+⍝   pinned to a tree is inside the grid. Using
+⍝   all of this, we sum up the number of squares
+⍝   for which each tree is a top/top-left corner
+⍝   of a square with tree corners.
