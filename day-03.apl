@@ -345,7 +345,30 @@ p2 ← {
 ⍝   where '#' appears: ,'#'⍷⍵. This then gives
 ⍝   all the locations of trees as complex values.
 ⍝
+⍝   ## IN ##
+⍝
 ⍝   in ← {∧/∧⌿↑(0<9○⍵)(0<11○⍵)(dims[1]≥9○⍵)(dims[2]≥11○⍵)}
+⍝   This just checks whether a square has valid
+⍝   bounds. The right hand side of mix (↑)
+⍝   collects whether the values are non-negative
+⍝   and within the dimensions of the input grid.
+⍝   Where in is called ⍵ is set to a 2D array of
+⍝
+⍝
+⍝
+⍝
+⍝
+⍝
+⍝
+⍝
+⍝
+⍝
+⍝
+⍝
+⍝
+⍝
+⍝
+⍝
 ⍝
 ⍝
 ⍝
